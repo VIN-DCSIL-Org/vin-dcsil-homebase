@@ -1,38 +1,45 @@
-# Demo 4 — CodeCheck Alpha Review
+# Demo 4 — CodeCheck Alpha Release Summary
 
-**Review date:** 2026-12-02  
-**Decision:** **GO for a small, supervised alpha.** The core workflows are implemented, and the local type check and production frontend build pass. This is not a production-readiness claim: deployment identity, current-deployment end-to-end checks, independent security review, and user-study measurements are still outstanding.
+## Release Summary
 
-The feature lock is a boundary on new scope while the team validates and improves the existing workflows; it is not a reason to delay trying the product with a small, supported group. This submission distinguishes implemented features from runtime evidence and known risks.
+Demo 4 prepares CodeCheck for a limited, supervised alpha. The release brings the core assessment workflows together:
 
-## Release details
+- HR assignment and review for coding and system-design assessments.
+- Candidate coding workspace with file editing, execution, terminal, and app preview.
+- Visible and hidden grading, AI-assisted review, and candidate-facing hidden-test redaction.
+- System-design whiteboard and submission workflow.
+- ECS Fargate workspaces with snapshot-based recovery configured for cloud deployment.
 
-| Item | Status |
-| --- | --- |
-| Source code | [Coding_Vin_DCSIL](https://github.com/VIN-DCSIL-Org/Coding_Vin_DCSIL) |
-| Documentation repository | [vin-dcsil-homebase](https://github.com/VIN-DCSIL-Org/vin-dcsil-homebase) |
-| Live deployed application | No URL was provided for this review; add the actual deployed URL before sharing the alpha |
-| Immutable release tag | None found in the local repository; record the exact revision used by alpha participants |
-| Source revision checked locally | `8d67c99` (2026-12-02) |
-| Alpha decision | GO for a limited, supervised alpha; do not describe it as production-ready |
+## Direct Links
 
-## Submission artifacts
+- **Live application:** Not provided. Add the deployed URL before inviting participants.
+- **Source code:** [Coding_Vin_DCSIL](https://github.com/VIN-DCSIL-Org/Coding_Vin_DCSIL)
+- **Documentation:** [vin-dcsil-homebase](https://github.com/VIN-DCSIL-Org/vin-dcsil-homebase)
+- **Project board:** [VIN-DCSIL Project Board](https://github.com/orgs/VIN-DCSIL-Org/projects/1)
+- **Local revision checked:** `8d67c99` (2026-12-02); no release tag was found.
+
+## Release Artifacts
 
 | Artifact | Purpose |
 | --- | --- |
-| [feature-lock-justification.md](feature-lock-justification.md) | Defines the alpha feature boundary, why scope should freeze, and what remains outside the lock. |
-| [product-review-cuj.md](product-review-cuj.md) | Records the manager and candidate journeys and distinguishes documented workflows from uncollected user measurements. |
-| [alpha-validation-evidence.md](alpha-validation-evidence.md) | Local validation results, alpha exit criteria, evidence gaps, and release decision. |
-| [evolved-topology.svg](evolved-topology.svg) | Updated topology for the current CloudFront, ECS/Fargate, Firebase, workspace, and persistence design. |
+| [feature-lock-justification.md](feature-lock-justification.md) | Alpha scope and feature-lock rationale. |
+| [product-review-cuj.md](product-review-cuj.md) | Primary user journeys and measurement status. |
+| [alpha-validation-evidence.md](alpha-validation-evidence.md) | Validation results, open risks, and alpha safeguards. |
+| [evolved-topology.svg](evolved-topology.svg) | Current application and cloud deployment topology. |
 
-## Context carried forward
+## Decision and Evidence
 
-- [Demo 3 feature prioritization](../demo3/feature-prioritization.md) records the competitive parity work and its team-run performance measurements.
-- [Demo 3 pivot contract](../demo3/pivot-contract.md) contains the pre-committed A7 hypothesis and kill thresholds. Its 2026-12-03 trigger is still upcoming as of this review; no A7 outcome is claimed here.
-- [Demo 3 build-trap postmortem](../demo3/build-trap-postmortem.md) records the prior sprint's decisions and evidence limits.
+**GO for a small, supervised alpha; not for a broad public launch or production use.**
 
-Demo 3's architecture diagram described an EC2/SSH implementation. The Demo 4 topology is updated from the current application and Terraform configuration instead: ECS Fargate workspaces, CloudFront, an internal load balancer, EFS, and S3 snapshots.
+- `npm test` passed; it runs the TypeScript check, not behavioral tests.
+- The frontend production build passed with a large-chunk warning; the largest chunk was 1,820.54 kB (735.73 kB gzip).
+- No deployed URL, current-deployment end-to-end results, independent security review, or current user-study results were provided.
 
-## Alpha safeguards and next checks
+## Key Risks
 
-Before inviting participants, record the deployed application URL and exact revision. Keep the cohort small and supervised, avoid sensitive or real hiring decisions, watch application and workspace logs during sessions, and have a rollback/contact plan. Record real journey outcomes, failures, and security/recovery checks in [alpha-validation-evidence.md](alpha-validation-evidence.md). Treat the remaining evidence gaps as known alpha risks, not as evidence that the features are missing.
+- Verify the deployed revision and core workflows before inviting participants.
+- Review authorization, workspace isolation, hidden-test handling, and workspace recovery.
+- AI scores are not calibrated against human reviewers; treat them as advisory.
+- User completion, usability, and load-time impact have not been measured for this alpha.
+
+Use test accounts and non-sensitive data, keep the cohort supervised, monitor logs, and maintain a pause/rollback plan. The feature lock limits new scope while the team validates these workflows; it does not prevent alpha use.
